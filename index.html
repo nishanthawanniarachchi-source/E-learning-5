@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BrightSpeak | Complete Interactive English & Sinhala Learning Hub</title>
+    <style>
+        :root {
+            --primary: #4F46E5;
+            --secondary: #EC4899;
+            --accent: #F59E0B;
+            --success: #10B981;
+            --danger: #EF4444;
+            --bg: #F3F4F6;
+            --card: #FFFFFF;
+            --text: #1F2937;
+        }
+        * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { margin: 0; background-color: var(--bg); color: var(--text); }
+        
+        /* Header & Scoreboard */
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 1.5rem 1rem;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        header h1 { margin: 0; font-size: 2.1rem; }
+        header p { margin: 0.4rem 0 0; opacity: 0.95; font-size: 1.05rem; }
+
+        .stats-bar {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 1rem;
+            flex-wrap: wrap;
+        }
+        .stat-pill {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(5px);
+            padding: 8px 18px;
+            border-radius: 30px;
+            font-weight: bold;
+            font-size: 0.95rem;
+            border: 1px solid rgba(255,255,255,0.4);
+            color: white;
+        }
+
+        /* Navigation */
+        nav {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+            background: white;
+            padding: 0.9rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+        }
+        .tab-btn {
+            border: none;
+            padding: 10px 15px;
+            border-radius: 25px;
+            font-size: 0.92rem;
+            font-weight: bold;
+            cursor: pointer;
+            background: #E5E7EB;
+            color: var(--text);
+            transition: all 0.2s;
+        }
+        .tab-btn.active {
+            background: var(--primary);
+            color: white;
+            transform: scale(1.04);
+        }
+
+        /* Main Container */
+        main { max-width: 1120px; margin: 1.5rem auto; padding: 0 1rem; }
+        .section { display: none; animation: fadeIn 0.3s ease; }
+        .section.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        .card {
+            background: var(--card);
+            border-radius: 16px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            border-left: 6px solid var(--primary);
+        }
+        .sinhala-text { color: #4B5563; font-size: 0.95rem; margin-top: 4px; line-height: 1.5; }
+
+        .audio-btn {
+            background: var(--accent);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            padding: 8px 16px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 8px;
+            box-shadow: 0 3px 6px rgba(245, 158, 11, 0.3);
+            transition: transform 0.15s;
+        }
+        .audio-btn:hover { transform: scale(1.05); background: #D97706; }
+
+        /* Grammar & Timer */
+        .grammar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 1.5rem;
+        }
+        select, input.search-box { padding: 10px 15px; border-radius: 10px; border: 2px solid var(--primary); font-size: 1rem; font-weight: bold; max-width: 100%; }
+        input.search-box { width: 100%; margin-bottom: 1rem; font-weight: normal; }
+        .timer-box {
+            background: #FEF3C7;
+            color: #B45309;
+            padding: 8px 16px;
+            border-radius: 12px;
+            font-weight: bold;
+            border: 2px solid #F59E0B;
+        }
+        .exercise-box { background: #EEF2FF; padding: 1.2rem; border-radius: 12px; margin-bottom: 1rem; }
+        .form-badge {
+            display: inline-block; padding: 4px 10px; border-radius: 8px; font-size: 0.85rem; font-weight: bold; color: white; margin-bottom: 8px;
+        }
+        .pos { background: var(--success); }
+        .neg { background: var(--danger); }
+        .que { background: var(--primary); }
+        .options-grid { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+        .opt-btn {
+            padding: 10px 18px; border: 2px solid #C7D2FE; background: white; border-radius: 10px; cursor: pointer; font-weight: bold; font-size: 1rem;
+        }
+        .opt-btn.correct { background: var(--success); color: white; border-color: var(--success); }
+        .opt-btn.wrong { background: var(--danger); color: white; border-color: var(--danger); }
+
+        /* Vocabulary & 50 Verbs Table */
+        .vocab-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 1rem; }
+        .vocab-item {
+            background: white; padding: 1.2rem; border-radius: 14px; border-top: 5px solid var(--secondary);
+            box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+        }
+        table { width: 100%; border-collapse: collapse; background: white; border-radius: 12px; overflow: hidden; }
+        th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid #E5E7EB; }
+        th { background: var(--primary); color: white; position: sticky; top: 0; }
+        .table-scroll { max-height: 520px; overflow-y: auto; border: 1px solid #E5E7EB; border-radius: 12px; }
+
+        /* Short Moral Stories */
+        .story-card {
+            background: #FFFBEB;
+            border: 2px solid #FDE68A;
+            border-radius: 16px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        .story-en { font-size: 1.1rem; line-height: 1.7; color: #1F2937; background: white; padding: 1.2rem; border-radius: 12px; margin: 10px 0; }
+        .story-si { font-size: 0.98rem; line-height: 1.6; color: #374151; background: #FEF3C7; padding: 1rem; border-radius: 12px; margin-bottom: 1rem; }
+
+        /* IPA Matrix */
+        .ipa-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(95px, 1fr)); gap: 12px; margin-bottom: 1.5rem; }
+        .ipa-tile {
+            background: white; border: 2px solid #E5E7EB; border-radius: 14px; padding: 14px 8px; text-align: center;
+            cursor: pointer; transition: all 0.2s;
+        }
+        .ipa-tile:hover, .ipa-tile.selected { border-color: var(--secondary); background: #FDF2F8; transform: translateY(-3px); }
+        .ipa-symbol { font-size: 1.7rem; font-weight: bold; color: var(--primary); }
+        .ipa-word { font-size: 0.9rem; color: #6B7280; margin-top: 4px; }
+        .ipa-detail-panel {
+            background: linear-gradient(135deg, #EEF2FF, #FDF2F8);
+            border: 2px solid var(--secondary); border-radius: 16px; padding: 1.5rem; margin-bottom: 2rem;
+        }
+
+        /* Speaking Checker */
+        textarea.speech-input {
+            width: 100%; padding: 14px; border-radius: 12px; border: 2px solid #C7D2FE; font-size: 1.1rem; resize: vertical; min-height: 90px; margin-top: 10px;
+        }
+        .mic-btn {
+            background: var(--secondary); color: white; border: none; border-radius: 50px; padding: 12px 24px; font-size: 1rem; font-weight: bold;
+            cursor: pointer; display: inline-flex; align-items: center; gap: 8px; margin-top: 10px; box-shadow: 0 4px 10px rgba(236, 72, 153, 0.3);
+        }
+        .mic-btn.recording { background: var(--danger); animation: pulse 1.2s infinite; }
+        @keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.06); } 100% { transform: scale(1); } }
+        .result-card { margin-top: 1.2rem; padding: 1.2rem; border-radius: 12px; background: #F9FAFB; border: 2px solid #E5E7EB; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>🌟 BrightSpeak English Hub</h1>
+    <p>Grammar (60 Drills) • 50 Irregular Verbs • Moral Stories • IPA • Speaking Checker</p>
+    <div class="stats-bar">
+        <div class="stat-pill">🏆 Score: <span id="scoreVal">0</span></div>
+        <div class="stat-pill">✅ Answered: <span id="answeredVal">0</span></div>
+        <button class="stat-pill" style="cursor:pointer; background:rgba(255,255,255,0.35);" onclick="resetScore()">🔄 Reset Score</button>
+    </div>
+</header>
+
+<nav>
+    <button class="tab-btn active" onclick="switchTab('grammar', this)">📘 Grammar (60)</button>
+    <button class="tab-btn" onclick="switchTab('vocab', this)">🗂️ 50 Irregular Verbs</button>
+    <button class="tab-btn" onclick="switchTab('stories', this)">📖 Moral Stories</button>
+    <button class="tab-btn" onclick="switchTab('idioms', this)">💬 Idioms & Phrasal Verbs</button>
+    <button class="tab-btn" onclick="switchTab('ipa', this)">🗣️ IPA Matrix</button>
+    <button class="tab-btn" onclick="switchTab('speaking', this)">🎤 Speaking Checker</button>
+</nav>
+
+<main>
+    <!-- 1. GRAMMAR CORE -->
+    <section id="grammar" class="section active">
+        <div class="card">
+            <h2>📘 Grammar Core & Interactive Drills (ව්‍යාකරණ අභ්‍යාස)</h2>
+            <p class="sinhala-text">සෑම මාතෘකාවකටම <strong>ප්‍රශ්න 10 බැගින්</strong> ඇත. නිවැරදි පිළිතුර තෝරා හඬට සවන් දෙන්න.</p>
+            <div class="grammar-header">
+                <select id="grammarTopic" onchange="renderGrammar()">
+                    <option value="be">1. Be-Verbs (am, is, are, was, were) - 10 Questions</option>
